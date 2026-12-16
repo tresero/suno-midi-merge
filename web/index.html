@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suno MIDI Merge: one MIDI file from Suno's MIDI zip</title>
+<meta name="description" content="Turn the MIDI zip Suno gives you into one MIDI file, with a track per instrument and drums on channel 10. Runs in your browser; nothing is uploaded.">
+<meta property="og:title" content="Suno MIDI Merge">
+<meta property="og:description" content="Turn Suno's MIDI zip into one MIDI file, a track per instrument. Runs in your browser.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0b0c'/%3E%3Crect x='2' y='3' width='7' height='2' fill='%23c8a26a'/%3E%3Crect x='5' y='7' width='9' height='2' fill='%23c8a26a'/%3E%3Crect x='2' y='11' width='5' height='2' fill='%23c8a26a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <header class="intro">
+    <h1>Suno MIDI Merge</h1>
+    <p class="lede">Suno's MIDI download is a zip of separate files, each split into dozens of small tracks. Drop it here to get one MIDI file with a track per instrument, ready for your DAW.</p>
+    <p class="private">Runs in your browser. Your file is never uploaded.</p>
+  </header>
+
+  <section class="tool" aria-label="Merge a file">
+    <div class="drop" id="drop" data-state="loading">
+      <div class="drop__lanes" id="ghost" aria-hidden="true"></div>
+      <div class="drop__body">
+        <p class="drop__title" id="drop-title">Drop your Suno MIDI zip here</p>
+        <p class="drop__hint" id="drop-hint">The one named “Song Title MIDI.zip”, not the stems zip.</p>
+        <button type="button" class="button" id="choose">Choose a file</button>
+        <input type="file" id="file" accept=".zip,.mid,.midi,application/zip,audio/midi" hidden>
+      </div>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <div class="result" id="result" hidden>
+      <div class="result__head">
+        <div>
+          <h2 class="result__title" id="song-title"></h2>
+          <p class="result__summary" id="summary"></p>
+        </div>
+        <a class="button button--primary" id="download" download>Download</a>
+      </div>
+
+      <table class="lanes">
+        <caption class="visually-hidden">Tracks in the merged file</caption>
+        <thead>
+          <tr>
+            <th scope="col">Track</th>
+            <th scope="col" class="num">Channel</th>
+            <th scope="col" class="num">Notes</th>
+            <th scope="col" class="lanes__where">Where it plays</th>
+          </tr>
+        </thead>
+        <tbody id="lanes"></tbody>
+      </table>
+
+      <div class="warnings" id="warnings" hidden>
+        <h3>Check these in your DAW</h3>
+        <ul id="warning-list"></ul>
+      </div>
+
+      <button type="button" class="link-button" id="again">Merge another file</button>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>What it does</h2>
+    <p>Each file in the zip is one Suno stem, such as Guitar or Strings. Its small tracks are combined into one track per instrument. A stem that holds two instruments, like Violin and Pizzicato Strings, becomes two tracks so each keeps its own sound.</p>
+    <p>Every instrument gets its own MIDI channel, and drums always go to channel 10, including drums hidden in a Percussion stem. Timing, pitch and velocity are copied exactly, and no notes are dropped.</p>
+  </section>
+
+  <!-- Promotion goes here; content to be decided. -->
+
+
+  <footer class="footer">
+    <p>Free to use. <a href="https://github.com/tresero/suno-midi-merge">Source code on GitHub</a>, also available as a command-line tool. Not affiliated with Suno.</p>
+  </footer>
+
+</main>
+<script src="wasm_exec.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

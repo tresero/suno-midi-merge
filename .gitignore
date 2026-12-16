@@ -1,0 +1,12 @@
+# Built binary
+/suno-midi-merge
+
+# Local Claude Code notes
+CLAUDE.md
+.claude/
+
+# macOS
+.DS_Store
+
+# Built web page
+/dist/
