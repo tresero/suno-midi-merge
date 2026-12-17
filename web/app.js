@@ -3,6 +3,26 @@
 (() => {
   'use strict';
 
+  // Light/dark switch. The choice is remembered in this browser only.
+  const themeSwitch = document.getElementById('theme-switch');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    themeSwitch.setAttribute('aria-checked', String(theme === 'light'));
+    themeColor.content = theme === 'light' ? '#fbfbfa' : '#0b0b0c';
+  };
+  applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+  themeSwitch.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (err) {}
+    if (!saved) applyTheme(e.matches ? 'light' : 'dark');
+  });
+
   const $ = (id) => document.getElementById(id);
   const drop = $('drop');
   const input = $('file');

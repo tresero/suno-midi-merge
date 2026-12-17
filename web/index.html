@@ -9,10 +9,24 @@
 <meta property="og:description" content="Turn Suno's MIDI zip into one MIDI file, a track per instrument. Runs in your browser.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0b0c'/%3E%3Crect x='2' y='3' width='7' height='2' fill='%23c8a26a'/%3E%3Crect x='5' y='7' width='9' height='2' fill='%23c8a26a'/%3E%3Crect x='2' y='11' width='5' height='2' fill='%23c8a26a'/%3E%3C/svg%3E">
+<script>
+  // Set the light/dark choice before the page draws: a saved choice, else the system setting.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="page">
+
+  <button type="button" class="theme-switch" id="theme-switch" role="switch" aria-checked="false">
+    <span class="theme-switch__track" aria-hidden="true"></span>
+    Light mode
+  </button>
 
   <header class="intro">
     <h1>Suno MIDI Merge</h1>
