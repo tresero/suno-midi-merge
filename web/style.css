@@ -199,7 +199,7 @@ td.strip-cell { padding-left: 0.75rem; padding-right: 0; }
 /* Music link */
 .music { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
 .music h2 { margin: 0 0 0.5rem; font: 400 1.5rem/1.2 var(--serif); }
-.music p { margin: 0; }
+.music p { margin: 0 0 0.5rem; }
 
 .footer { margin-top: 3.5rem; color: var(--paper-dim); font-size: 0.85rem; }
 
