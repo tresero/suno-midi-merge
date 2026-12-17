@@ -1,0 +1,8 @@
+Suno MIDI Merge
+Copyright 2026 Jon Griffin
+
+This product includes the Go standard library and runtime (compiled into
+the command-line binary and merge.wasm) and Go's wasm_exec.js (served with
+the web page), Copyright 2009 The Go Authors, licensed under the
+BSD-3-Clause license. The web page ships that license as LICENSE-go.txt;
+it is also at https://go.dev/LICENSE.

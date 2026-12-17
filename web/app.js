@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Jon Griffin
+
 // Suno MIDI Merge page. The merge itself is the Go engine compiled to
 // WebAssembly (merge.wasm); this file only handles the file in and out.
 (() => {

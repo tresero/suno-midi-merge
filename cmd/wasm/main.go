@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Jon Griffin
+
 //go:build js && wasm
 
 // Command wasm exposes the merge engine to the web page. It registers one

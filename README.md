@@ -36,3 +36,7 @@ go build -o suno-midi-merge .
 The engine is `internal/midi.Convert(name string, raw []byte) ([]byte, Report, error)`, used by both the command line and the web page. It performs no filesystem writes or UI operations. Input and expanded MIDI data are limited to 128 MiB. The report lists each output track's channel, note count and where in the song its notes fall.
 
 Tested with synthetic MIDI files, including a nine-stem, 84-track regression archive, and on macOS against real Suno exports (every note in the input comes out in the merged file).
+
+## License
+
+Licensed under the Apache License 2.0. See LICENSE.
