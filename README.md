@@ -4,6 +4,8 @@ Clients give me songs made in Suno to recreate. Suno's MIDI export comes in as a
 
 This tool turns that zip into one MIDI file I can drop into a DAW, with one track per instrument, each on its own channel and drums on channel 10.
 
+It may also work on MIDI from other sources, AI or not, such as stems exported from a DAW or another music generator. Zip the `.mid` files together (or use a single `.mid` file) and each file becomes a part named after the file. It has only been tested on Suno exports, so check the result. It stops with an error if the files use different timing resolutions or need more than 15 instrument channels plus drums, and conflicting tempo maps across files are kept as they are rather than reconciled.
+
 ## Web page
 
 **https://tresero.github.io/suno-midi-merge/**: drag and drop the MIDI zip and download the merged file. The merge engine is compiled to WebAssembly and runs in the browser, so files are never uploaded and there is no server.
