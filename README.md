@@ -14,7 +14,7 @@ The page lives in `web/`, the WebAssembly entry point in `cmd/wasm/`. `./scripts
 
 ## Command line
 
-Standalone Go 1.23+ utility; no third-party dependencies.
+Standalone Go 1.23+ utility; no third-party dependencies. Prebuilt programs for macOS, Windows and Linux are on the [releases page](https://github.com/tresero/suno-midi-merge/releases); see [INSTALL.md](INSTALL.md), including how to run the unsigned Mac program.
 
 ```
 suno-midi-merge input.zip [output.mid]
